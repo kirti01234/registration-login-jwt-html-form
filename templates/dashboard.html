@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<link rel="stylesheet"
+href="/static/dashboard.css">
+</head>
+
+<body>
+
+<script>
+
+const token =
+localStorage.getItem("token");
+
+if(!token){
+
+window.location.href =
+"/login-page";
+
+}
+
+</script>
+
+<div class="container">
+
+<div class="topbar">
+
+<h1>User Dashboard</h1>
+
+<button onclick="logout()">
+Logout
+</button>
+
+</div>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+<th>Username</th>
+<th>Email</th>
+
+</tr>
+
+</thead>
+
+<tbody id="tableBody">
+
+</tbody>
+
+</table>
+
+</div>
+
+<script>
+
+function logout(){
+
+localStorage.removeItem("token");
+
+window.location.href =
+"/login-page";
+
+}
+
+async function loadUsers(){
+
+const response =
+await fetch("/users");
+
+const users =
+await response.json();
+
+let rows = "";
+
+users.forEach(user=>{
+
+rows += `
+<tr>
+<td>${user.id}</td>
+<td>${user.username}</td>
+<td>${user.email}</td>
+</tr>
+`;
+
+});
+
+document
+.getElementById("tableBody")
+.innerHTML = rows;
+
+}
+
+loadUsers();
+
+</script>
+
+</body>
+</html>
